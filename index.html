@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Haiying He | Academic Homepage</title>
+  <style>
+    :root { color-scheme: light; --ink:#202c35; --muted:#52616e; --accent:#12645d; --line:#dce7e3; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fcfdfa; color:var(--ink); font:16px/1.65 system-ui,sans-serif; }
+    a { color:var(--accent); text-underline-offset:.2em; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    header { border-bottom:1px solid var(--line); background:white; }
+    nav { max-width:1100px; margin:auto; padding:1rem 1.5rem; display:flex; flex-wrap:wrap; gap:.45rem 1.4rem; }
+    nav a { text-decoration:none; font-weight:600; }
+    nav a:hover { text-decoration:underline; }
+    nav a:first-child { margin-right:auto; color:var(--ink); }
+    .layout { max-width:1100px; margin:auto; padding:3rem 1.5rem; display:grid; grid-template-columns:220px minmax(0,1fr); gap:3.75rem; }
+    aside { align-self:start; position:sticky; top:2rem; }
+    img { display:block; width:155px; height:155px; border-radius:22px; object-fit:cover; }
+    h1,h2 { font-family:Georgia,serif; line-height:1.15; }
+    h1 { font-size:2rem; margin:.85rem 0 .35rem; }
+    h2 { font-size:1.8rem; margin:0 0 .75rem; }
+    h3 { font-size:1.03rem; line-height:1.4; margin:0; }
+    p { margin:.35rem 0 .85rem; }
+    .muted, .venue { color:var(--muted); }
+    section + section { margin-top:2.1rem; padding-top:1.65rem; border-top:1px solid var(--line); }
+    ol, ul { padding-left:1.3rem; }
+    li + li { margin-top:1rem; }
+    li p { margin:.25rem 0; }
+    .venue { font-size:.9rem; }
+    @media (max-width:720px) { .layout { grid-template-columns:1fr; gap:2rem; padding-top:1.75rem; } aside { position:static; } nav a:first-child { width:100%; } }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="#top">Haiying He</a>
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#internships">Internships</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <aside aria-label="Profile">
+      <!-- To use your portrait, add profile.jpg beside this file and update the image src and alt text. -->
+      <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=450" alt="Cat portrait used as a temporary profile photo" width="155" height="155">
+      <h1>Haiying He</h1>
+      <p class="muted">Ph.D. student in Artificial Intelligence<br>HKUST · IIP</p>
+      <p><a href="https://scholar.google.com/citations?user=01B1VJwAAAAJ&amp;hl=en">Google Scholar</a></p>
+    </aside>
+    <main>
+      <section id="about">
+        <h2>About Me</h2>
+        <p>I am a Ph.D. student in Artificial Intelligence at the Hong Kong University of Science and Technology (HKUST), affiliated with IIP and advised by Prof. Harry Yang.</p>
+        <p>My work spans language model reasoning and post-training, multimodal reasoning, and generative recommendation.</p>
+      </section>
+      <section id="publications">
+        <h2>Selected Publications</h2>
+        <p class="muted">* Equal contribution · † Corresponding author</p>
+        <ol>
+        <li><h3><a href="https://arxiv.org/abs/2609.39021">Frame Differential On-Policy Self-Distillation for Video Reasoning</a></h3>
+          <p><strong>Haiying He</strong>, Xin Zheng, Shaoli Hu, Shijun Xiao, Xuanhe Liu, Harry Yang†</p><div class="venue">Preprint</div></li>
+        <li><h3><a href="https://openreview.net/forum?id=nwk60nqtTb">Hierarchical Decoupled Quantization with Domain-Aware Consistent Structure for Generative Cross-Domain Recommendation</a></h3>
+          <p><strong>Haiying He</strong>, Xiaopeng Li, Bo Chen, Kuo Cai, Qiang Luo, Ruiming Tang, Guorui Zhou, Xiangyu Zhao†</p></li>
+        <li><h3><a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Peng_Patch_Matters_Training-free_Fine-grained_Image_Caption_Enhancement_via_Local_Perception_CVPR_2025_paper.pdf">Patch Matters: Training-free Fine-grained Image Caption Enhancement via Local Perception</a></h3>
+          <p>Ruotian Peng*, <strong>Haiying He</strong>*, Yake Wei, Yandong Wen, Di Hu†</p><div class="venue">CVPR 2025</div></li>
+        <li><h3><a href="https://arxiv.org/abs/2504.21659">Ada-R1: Hybrid CoT via Bi-Level Adaptive Reasoning Optimization</a></h3>
+          <p>Haotian Luo*, <strong>Haiying He</strong>*, Yibo Wang, Jinluan Yang, Rui Liu, Naiqiang Tan, Xiaochun Cao, Dacheng Tao, Li Shen†</p><div class="venue">NeurIPS 2025</div></li>
+        <li><h3><a href="https://arxiv.org/abs/2501.12570">O1-Pruner: Length-Harmonizing Fine-Tuning for O1-Like Reasoning Pruning</a></h3>
+          <p>Haotian Luo, <strong>Haiying He</strong>, Yibo Wang, Shiwei Liu, Wei Li, Naiqiang Tan, Xiaochun Cao, Dacheng Tao, Li Shen†</p><div class="venue">ACL 2026</div></li>
+        <li><h3><a href="https://openreview.net/forum?id=eWp6gzYL11">MTA: A Merge-then-Adapt Framework for Personalized Large Language Models</a></h3>
+          <p>Xiaopeng Li, Yuanjin Zheng, Wanyu Wang, Wenlin Zhang, Pengyue Jia, Yingyi Zhang, <strong>Haiying He</strong>, Mengyang Ma, Yiqi Wang, Maolin Wang, Xuetao Wei, Xiangyu Zhao†</p><div class="venue">ACL 2026</div></li>
+        <li><h3><a href="https://openreview.net/forum?id=H4UTzUhspV">R1-Compress: Long Chain-of-Thought Compression via Chunk Compression and Search</a></h3>
+          <p>Yibo Wang, Haotian Luo, Huanjin Yao, Tiansheng Huang, <strong>Haiying He</strong>, Rui Liu, Naiqiang Tan, Jiaxing Huang, Xiaochun Cao, Dacheng Tao, Li Shen†</p><div class="venue">FoRLM@NeurIPS25</div></li>
+        <li><h3><a href="https://arxiv.org/pdf/2509.21766">UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios</a></h3>
+          <p>Haotian Luo, Huaisong Zhang, Xuelin Zhang, Haoyu Wang, Zeyu Qin, Wenjie Lu, Guozheng Ma, <strong>Haiying He</strong>, Yingsha Xie, Qiyang Zhou, Zixuan Hu, Hongze Mi, Yibo Wang, Naiqiang Tan†, Hong Chen, Yi R. Fung, Chun Yuan, Li Shen†</p><div class="venue">ICML 2026</div></li>
+        <li><h3><a href="https://openreview.net/forum?id=gHksekBAhk">Navigating the Mixed Stream: Explicit Reasoning for Latent Intent Modeling in Generative Next-Domain Item Recommendation</a></h3>
+          <p>Xiaopeng Li, Kuo Cai, Bo Chen, <strong>Haiying He</strong>, Yejing Wang, Jingtong Gao, Qidong Liu, Qiang Luo, Ruiming Tang, Guorui Zhou, Han Li, Kun Gai, Xiangyu Zhao†</p></li>
+        <li><h3><a href="https://www.preprints.org/frontend/manuscript/9f1a828cd4f9b5f57b729f03832f1c96/download_pub">A Survey of Generative Recommendation from a Tri-Decoupled Perspective: Tokenization, Architecture, and Optimization</a></h3>
+          <p>Xiaopeng Li, Bo Chen, Junda She, Shiteng Cao, You Wang, Qinlin Jia, <strong>Haiying He</strong>, Zheli Zhou, Zhao Liu, Ji Liu, Zhiyang Zhang, Yu Zhou, Guoping Tang, Yiqing Yang, Chengcheng Guo, Si Dong, Kuo Cai, Pengyue Jia, Maolin Wang, Wanyu Wang, Shiyao Wang, Xinchen Luo, Qigen Hu, Qiang Luo, Xiao Lv, Chaoyi Ma, Ruiming Tang†, Kun Gai, Guorui Zhou†, Xiangyu Zhao† </p></li>
+        </ol>
+        <p><a href="https://scholar.google.com/citations?user=01B1VJwAAAAJ&amp;hl=en">Full publication list on Google Scholar</a></p>
+      </section>
+      <section id="education">
+        <h2>Education</h2>
+        <ul>
+          <li><strong>The Hong Kong University of Science and Technology</strong><br>Ph.D. in Artificial Intelligence · In progress</li>
+          <li><strong>China Agricultural University</strong><br>B.S. in Applied Mathematics · June 2026</li>
+        </ul>
+      </section>
+      <section id="internships">
+        <h2>Industry Internships</h2>
+        <ul>
+          <li><strong>Baidu</strong> · Research Engineer<br>ERNIE foundation model post-training · March–August 2026</li>
+          <li><strong>Kuaishou</strong> · Research Engineer<br>Large Recommendation Models Department · Generative recommendation · August 2025–March 2026</li>
+        </ul>
+      </section>
+      <section id="contact">
+        <h2>Contact</h2>
+        <p><a href="mailto:wannanfeng123@gmail.com">wannanfeng123@gmail.com</a></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

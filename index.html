@@ -44,7 +44,14 @@ SOFTWARE.
 
     * { box-sizing: border-box; }
 
-    html { scroll-padding-top: 5rem; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--masthead-height, 4rem) + 1rem);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
 
     body {
       margin: 0;
@@ -89,7 +96,6 @@ SOFTWARE.
 
     .masthead__menu a:hover { color: var(--text); text-decoration: underline; }
     .masthead__menu-item--lg { margin-right: 1.6rem; font-weight: 700; }
-    .section-links { min-width: 0; overflow-x: auto; scrollbar-width: thin; }
 
     #main {
       display: grid;
@@ -103,16 +109,24 @@ SOFTWARE.
 
     .sidebar { position: sticky; top: 5rem; }
 
-    .author__avatar img {
-      display: block;
-      width: 175px;
+    .author__avatar {
+      position: relative;
+      width: 124px;
       max-width: 100%;
       aspect-ratio: 1;
-      padding: 5px;
+      overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 50%;
-      background: #f6f7f8;
-      object-fit: cover;
+      background: #dedddd url("profile-backdrop.png") center / cover no-repeat;
+    }
+
+    .author__avatar img {
+      position: absolute;
+      top: -14%;
+      left: 14%;
+      width: 72%;
+      height: auto;
+      mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
     }
 
     .author__name {
@@ -152,12 +166,12 @@ SOFTWARE.
 
     @media (max-width: 760px) {
       .masthead__inner-wrap { padding: .75rem 1rem; }
-      .masthead__menu ul { gap: .85rem; }
+      .masthead__menu ul { flex-wrap: wrap; gap: .4rem .85rem; }
       .masthead__menu-item--lg { margin-right: .15rem; }
       #main { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.25rem; padding-inline: 1rem; }
       .sidebar { position: static; }
       .profile_box { display: grid; grid-template-columns: 75px minmax(0, 1fr); gap: .8rem; align-items: center; }
-      .author__avatar img { width: 75px; padding: 2px; }
+      .author__avatar { width: 68px; }
       .author__name { margin-top: 0; }
       .author__bio { margin-bottom: 0; }
       .author__urls-wrapper { grid-column: 1 / -1; }
@@ -166,12 +180,12 @@ SOFTWARE.
     }
   </style>
 </head>
-<body>
+<body id="top">
   <header class="masthead">
     <div class="masthead__inner-wrap">
-      <nav class="masthead__menu section-links" aria-label="Main navigation">
+      <nav class="masthead__menu" aria-label="Main navigation">
         <ul>
-          <li class="masthead__menu-item--lg"><a href="#about-me">Homepage</a></li>
+          <li class="masthead__menu-item--lg"><a href="#top">Homepage</a></li>
           <li><a href="#about-me">About Me</a></li>
           <li><a href="#news">News</a></li>
           <li><a href="#publications">Publications</a></li>
@@ -187,12 +201,11 @@ SOFTWARE.
     <aside class="sidebar" aria-label="Profile">
       <div class="profile_box">
         <div class="author__avatar">
-          <!-- To use your portrait, add profile.jpg beside this file and update src and alt. -->
-          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=450" referrerpolicy="no-referrer" alt="Cat portrait used as a temporary profile photo" width="175" height="175">
+          <img src="profile.png" alt="Haiying He" width="708" height="1322">
         </div>
         <div class="author__content">
           <h1 class="author__name">Haiying He</h1>
-          <p class="author__bio">Ph.D. student in Artificial Intelligence<br>HKUST · IIP</p>
+          <p class="author__bio">Ph.D. student from HKUST</p>
         </div>
         <div class="author__urls-wrapper">
           <ul class="author__urls">
@@ -210,7 +223,7 @@ SOFTWARE.
         <div class="page__content">
           <section id="about-me">
             <h2><span aria-hidden="true">🎓</span> About Me</h2>
-            <p>I am a Ph.D. student in Artificial Intelligence at the <a href="https://hkust.edu.hk/">Hong Kong University of Science and Technology</a> (HKUST), affiliated with IIP and advised by Prof. Harry Yang.</p>
+            <p>I am Haiying He (何海赢), a first-year Ph.D. Candidate of the <a href="https://emia.hkust.edu.hk/iip">Individualized Interdisciplinary Program (IIP)</a> at the <a href="https://hkust.edu.hk/">Hong Kong University of Science and Technology</a> (HKUST), specializing in Artificial Intelligence. I am advised by Prof. Harry Yang.</p>
             <p>My current research focuses on long-horizon agents, RSI, and agentic robotics.</p>
           </section>
 
@@ -220,16 +233,19 @@ SOFTWARE.
             <details class="news-year" open>
               <summary>2026</summary>
               <ul>
-                <li><strong><time datetime="2026-08">2026.08</time></strong> Completed my internship at Baidu, where I worked on ERNIE foundation model post-training.</li>
-                <li><strong><time datetime="2026-06">2026.06</time></strong> Received my B.S. in Applied Mathematics from China Agricultural University.</li>
-                <li><strong><time datetime="2026">2026</time></strong> 🎉🎉 One paper was accepted to ICML 2026, one to ACL 2026, and one to Findings of ACL 2026.</li>
+                <li><strong><time datetime="2026-11">2026.11</time>:</strong> 🎉🎉 One paper was accepted to IEEE Transactions on Knowledge and Data Engineering (TKDE).</li>
+                <li><strong><time datetime="2026-08">2026.08</time>:</strong> Completed my internship at Baidu, where I worked on ERNIE foundation model post-training.</li>
+                <li><strong><time datetime="2026-06">2026.06</time>:</strong> Received my B.S. in Applied Mathematics from China Agricultural University.</li>
+                <li><strong><time datetime="2026-05">2026.05</time>:</strong> 🎉🎉 One paper was accepted to ICML 2026.</li>
+                <li><strong><time datetime="2026-04">2026.04</time>:</strong> 🎉🎉 One paper was accepted to ACL 2026 and one to Findings of ACL 2026.</li>
               </ul>
             </details>
             <details class="news-year">
               <summary>2025</summary>
               <ul>
-                <li><strong><time datetime="2025-08">2025.08</time></strong> Joined Kuaishou’s Large Recommendation Models Department to work on generative recommendation.</li>
-                <li><strong><time datetime="2025">2025</time></strong> 🎉🎉 One paper was accepted to NeurIPS 2025 and one to CVPR 2025.</li>
+                <li><strong><time datetime="2025-09">2025.09</time>:</strong> 🎉🎉 One paper was accepted to NeurIPS 2025 and one to the Foundations of Reasoning in Language Models workshop at NeurIPS 2025.</li>
+                <li><strong><time datetime="2025-08">2025.08</time>:</strong> Joined Kuaishou’s Large Recommendation Models Department to work on generative recommendation.</li>
+                <li><strong><time datetime="2025-02">2025.02</time>:</strong> 🎉🎉 One paper was accepted to CVPR 2025.</li>
               </ul>
             </details>
           </section>
@@ -245,48 +261,46 @@ SOFTWARE.
             </li>
             <li>
               <strong>Hierarchical Decoupled Quantization with Domain-Aware Consistent Structure for Generative Cross-Domain Recommendation</strong><br>
-              <strong>Haiying He</strong>, Xiaopeng Li, Bo Chen, Kuo Cai, Qiang Luo, Ruiming Tang, Guorui Zhou, Xiangyu Zhao†<br>
-              [<a href="https://openreview.net/forum?id=nwk60nqtTb" aria-label="OpenReview for Hierarchical Decoupled Quantization with Domain-Aware Consistent Structure for Generative Cross-Domain Recommendation">OpenReview</a>]
+              <strong>Haiying He</strong>, Xiaopeng Li, Bo Chen, Kuo Cai, Qiang Luo, Ruiming Tang, Guorui Zhou, Xiangyu Zhao†
             </li>
             <li>
               <strong>Patch Matters: Training-free Fine-grained Image Caption Enhancement via Local Perception</strong><br>
               Ruotian Peng*, <strong>Haiying He</strong>*, Yake Wei, Yandong Wen, Di Hu†<br>
-              <em><strong>CVPR 2025</strong></em> [<a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Peng_Patch_Matters_Training-free_Fine-grained_Image_Caption_Enhancement_via_Local_Perception_CVPR_2025_paper.pdf" aria-label="Paper for Patch Matters: Training-free Fine-grained Image Caption Enhancement via Local Perception">Paper</a>]
+              <em><strong><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Peng_Patch_Matters_Training-free_Fine-grained_Image_Caption_Enhancement_via_Local_Perception_CVPR_2025_paper.html">CVPR 2025</a></strong></em> [<a href="https://arxiv.org/abs/2504.06666" aria-label="arXiv for Patch Matters: Training-free Fine-grained Image Caption Enhancement via Local Perception">arXiv</a>]
             </li>
             <li>
               <strong>Ada-R1: Hybrid CoT via Bi-Level Adaptive Reasoning Optimization</strong><br>
               Haotian Luo*, <strong>Haiying He</strong>*, Yibo Wang, Jinluan Yang, Rui Liu, Naiqiang Tan, Xiaochun Cao, Dacheng Tao, Li Shen†<br>
-              <em><strong>NeurIPS 2025</strong></em> [<a href="https://arxiv.org/abs/2504.21659" aria-label="arXiv for Ada-R1: Hybrid CoT via Bi-Level Adaptive Reasoning Optimization">arXiv</a>]
+              <em><strong><a href="https://papers.neurips.cc/paper_files/paper/2025/hash/558da25ef295121e2d79209a95e45436-Abstract-Conference.html">NeurIPS 2025</a></strong></em> [<a href="https://arxiv.org/abs/2504.21659" aria-label="arXiv for Ada-R1: Hybrid CoT via Bi-Level Adaptive Reasoning Optimization">arXiv</a>]
             </li>
             <li>
               <strong>O1-Pruner: Length-Harmonizing Fine-Tuning for O1-Like Reasoning Pruning</strong><br>
               Haotian Luo, <strong>Haiying He</strong>, Yibo Wang, Shiwei Liu, Wei Li, Naiqiang Tan, Xiaochun Cao, Dacheng Tao, Li Shen†<br>
-              <em><strong>Findings of ACL 2026</strong></em> [<a href="https://aclanthology.org/2026.findings-acl.697/" aria-label="Paper for O1-Pruner: Length-Harmonizing Fine-Tuning for O1-Like Reasoning Pruning">Paper</a>]
+              <em><strong><a href="https://aclanthology.org/2026.findings-acl.697/">Findings of ACL 2026</a></strong></em> [<a href="https://arxiv.org/abs/2501.12570" aria-label="arXiv for O1-Pruner: Length-Harmonizing Fine-Tuning for O1-Like Reasoning Pruning">arXiv</a>]
             </li>
             <li>
               <strong>MTA: A Merge-then-Adapt Framework for Personalized Large Language Models</strong><br>
               Xiaopeng Li, Yuanjin Zheng, Wanyu Wang, Wenlin Zhang, Pengyue Jia, Yingyi Zhang, <strong>Haiying He</strong>, Mengyang Ma, Yiqi Wang, Maolin Wang, Xuetao Wei, Xiangyu Zhao†<br>
-              <em><strong>ACL 2026</strong></em> [<a href="https://aclanthology.org/2026.acl-long.2040.pdf" aria-label="Paper for MTA: A Merge-then-Adapt Framework for Personalized Large Language Models">Paper</a>]
+              <em><strong><a href="https://aclanthology.org/2026.acl-long.2040/">ACL 2026</a></strong></em>
             </li>
             <li>
               <strong>R1-Compress: Long Chain-of-Thought Compression via Chunk Compression and Search</strong><br>
               Yibo Wang, Haotian Luo, Huanjin Yao, Tiansheng Huang, <strong>Haiying He</strong>, Rui Liu, Naiqiang Tan, Jiaxing Huang, Xiaochun Cao, Dacheng Tao, Li Shen†<br>
-              <em><strong>FoRLM@NeurIPS25</strong></em> [<a href="https://openreview.net/forum?id=H4UTzUhspV" aria-label="OpenReview for R1-Compress: Long Chain-of-Thought Compression via Chunk Compression and Search">OpenReview</a>]
+              <em><strong>FoRLM@NeurIPS25</strong></em> [<a href="https://arxiv.org/abs/2505.16838v2" aria-label="arXiv for R1-Compress: Long Chain-of-Thought Compression via Chunk Compression and Search">arXiv</a>]
             </li>
             <li>
               <strong>UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios</strong><br>
               Haotian Luo, Huaisong Zhang, Xuelin Zhang, Haoyu Wang, Zeyu Qin, Wenjie Lu, Guozheng Ma, <strong>Haiying He</strong>, Yingsha Xie, Qiyang Zhou, Zixuan Hu, Hongze Mi, Yibo Wang, Naiqiang Tan†, Hong Chen, Yi R. Fung, Chun Yuan, Li Shen†<br>
-              <em><strong>ICML 2026</strong></em> [<a href="https://arxiv.org/pdf/2509.21766" aria-label="arXiv for UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios">arXiv</a>]
+              <em><strong><a href="https://proceedings.mlr.press/v306/luo26ai.html">ICML 2026</a></strong></em> [<a href="https://arxiv.org/abs/2509.21766" aria-label="arXiv for UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios">arXiv</a>]
             </li>
             <li>
               <strong>Navigating the Mixed Stream: Explicit Reasoning for Latent Intent Modeling in Generative Next-Domain Item Recommendation</strong><br>
-              Xiaopeng Li, Kuo Cai, Bo Chen, <strong>Haiying He</strong>, Yejing Wang, Jingtong Gao, Qidong Liu, Qiang Luo, Ruiming Tang, Guorui Zhou, Han Li, Kun Gai, Xiangyu Zhao†<br>
-              [<a href="https://openreview.net/forum?id=gHksekBAhk" aria-label="OpenReview for Navigating the Mixed Stream: Explicit Reasoning for Latent Intent Modeling in Generative Next-Domain Item Recommendation">OpenReview</a>]
+              Xiaopeng Li, Kuo Cai, Bo Chen, <strong>Haiying He</strong>, Yejing Wang, Jingtong Gao, Qidong Liu, Qiang Luo, Ruiming Tang, Guorui Zhou, Han Li, Kun Gai, Xiangyu Zhao†
             </li>
             <li>
               <strong>A Survey of Generative Recommendation from a Tri-Decoupled Perspective: Tokenization, Architecture, and Optimization</strong><br>
               Xiaopeng Li, Bo Chen, Junda She, Shiteng Cao, You Wang, Qinlin Jia, <strong>Haiying He</strong>, Zheli Zhou, Zhao Liu, Ji Liu, Zhiyang Zhang, Yu Zhou, Guoping Tang, Yiqing Yang, Chengcheng Guo, Si Dong, Kuo Cai, Pengyue Jia, Maolin Wang, Wanyu Wang, Shiyao Wang, Xinchen Luo, Qigen Hu, Qiang Luo, Xiao Lv, Chaoyi Ma, Ruiming Tang†, Kun Gai, Guorui Zhou†, Xiangyu Zhao†<br>
-              [<a href="https://www.preprints.org/frontend/manuscript/9f1a828cd4f9b5f57b729f03832f1c96/download_pub" aria-label="Paper for A Survey of Generative Recommendation from a Tri-Decoupled Perspective: Tokenization, Architecture, and Optimization">Paper</a>]
+              <em><strong>IEEE Transactions on Knowledge and Data Engineering (TKDE) 2026</strong></em> [<a href="https://www.preprints.org/manuscript/202512.0203" aria-label="Preprint for A Survey of Generative Recommendation from a Tri-Decoupled Perspective">Preprint</a>]
             </li>
             </ul>
             <p><a href="https://scholar.google.com/citations?user=01B1VJwAAAAJ&amp;hl=en">Full publication list on Google Scholar</a></p>
@@ -295,16 +309,16 @@ SOFTWARE.
           <section id="education">
             <h2><span aria-hidden="true">📚</span> Education</h2>
             <ul>
-              <li><strong>The Hong Kong University of Science and Technology</strong><br>Ph.D. in Artificial Intelligence · In progress</li>
+              <li><strong>The Hong Kong University of Science and Technology</strong><br>Ph.D. in Artificial Intelligence · Present–<time datetime="2030-06">2030.06</time> (expected)</li>
               <li><strong>China Agricultural University</strong><br>B.S. in Applied Mathematics · <time datetime="2026-06">2026.06</time></li>
             </ul>
           </section>
 
           <section id="internships">
-            <h2><span aria-hidden="true">💻</span> Industry Internships</h2>
+            <h2><span aria-hidden="true">💻</span> Internships</h2>
             <ul>
-              <li><strong>Baidu</strong> · Research Engineer<br>ERNIE foundation model post-training · <time datetime="2026-03">2026.03</time>–<time datetime="2026-08">2026.08</time></li>
-              <li><strong>Kuaishou</strong> · Research Engineer<br>Large Recommendation Models Department · Generative recommendation · <time datetime="2025-08">2025.08</time>–<time datetime="2026-03">2026.03</time></li>
+              <li><strong>Baidu</strong> · Research Intern · Beijing, China<br>ERNIE foundation model post-training · <time datetime="2026-03">2026.03</time>–<time datetime="2026-08">2026.08</time></li>
+              <li><strong>Kuaishou</strong> · Research Intern · Beijing, China<br>Large Recommendation Models Department · Generative recommendation · <time datetime="2025-08">2025.08</time>–<time datetime="2026-03">2026.03</time></li>
             </ul>
           </section>
 
@@ -316,5 +330,34 @@ SOFTWARE.
       </article>
     </main>
   </div>
+  <script>
+    const masthead = document.querySelector('.masthead');
+    const navigation = masthead.querySelector('nav');
+
+    function updateScrollOffset() {
+      document.documentElement.style.setProperty('--masthead-height', `${masthead.offsetHeight}px`);
+    }
+
+    updateScrollOffset();
+    new ResizeObserver(updateScrollOffset).observe(masthead);
+
+    navigation.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section) return;
+
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+
+      if (section === document.body) {
+        window.scrollTo({ top: 0 });
+      } else {
+        section.scrollIntoView({ block: 'start' });
+      }
+    });
+  </script>
 </body>
 </html>

@@ -1,4 +1,31 @@
 <!doctype html>
+<!--
+  Layout adapted from the AcadHomepage templates in
+  https://github.com/Alan-Qin/alan-qin.github.io
+  and https://github.com/RayeRen/acad-homepage.github.io.
+
+The MIT License (MIT)
+
+Copyright (c) 2022 Yi Ren
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -6,103 +33,287 @@
   <meta name="robots" content="noindex">
   <title>Haiying He | Academic Homepage</title>
   <style>
-    :root { color-scheme: light; --ink:#202c35; --muted:#52616e; --accent:#12645d; --line:#dce7e3; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:#fcfdfa; color:var(--ink); font:16px/1.65 system-ui,sans-serif; }
-    a { color:var(--accent); text-underline-offset:.2em; }
-    a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-    header { border-bottom:1px solid var(--line); background:white; }
-    nav { max-width:1100px; margin:auto; padding:1rem 1.5rem; display:flex; flex-wrap:wrap; gap:.45rem 1.4rem; }
-    nav a { text-decoration:none; font-weight:600; }
-    nav a:hover { text-decoration:underline; }
-    nav a:first-child { margin-right:auto; color:var(--ink); }
-    .layout { max-width:1100px; margin:auto; padding:3rem 1.5rem; display:grid; grid-template-columns:220px minmax(0,1fr); gap:3.75rem; }
-    aside { align-self:start; position:sticky; top:2rem; }
-    img { display:block; width:155px; height:155px; border-radius:22px; object-fit:cover; }
-    h1,h2 { font-family:Georgia,serif; line-height:1.15; }
-    h1 { font-size:2rem; margin:.85rem 0 .35rem; }
-    h2 { font-size:1.8rem; margin:0 0 .75rem; }
-    h3 { font-size:1.03rem; line-height:1.4; margin:0; }
-    p { margin:.35rem 0 .85rem; }
-    .muted, .venue { color:var(--muted); }
-    section + section { margin-top:2.1rem; padding-top:1.65rem; border-top:1px solid var(--line); }
-    ol, ul { padding-left:1.3rem; }
-    li + li { margin-top:1rem; }
-    li p { margin:.25rem 0; }
-    .venue { font-size:.9rem; }
-    @media (max-width:720px) { .layout { grid-template-columns:1fr; gap:2rem; padding-top:1.75rem; } aside { position:static; } nav a:first-child { width:100%; } }
+    :root {
+      color-scheme: light;
+      --text: #494e52;
+      --muted: #646b71;
+      --border: #eceeef;
+      --link: #294d82;
+      --page-width: 1280px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-padding-top: 5rem; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font: 15px/1.55 "Trebuchet MS", Helvetica, sans-serif;
+    }
+
+    a { color: var(--link); text-underline-offset: .15em; }
+    a:hover { color: #18355f; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .masthead__inner-wrap {
+      max-width: var(--page-width);
+      margin: 0 auto;
+      padding: .9rem 1rem;
+    }
+
+    .masthead__menu ul {
+      display: flex;
+      align-items: center;
+      gap: .45rem 1.85rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .masthead__menu a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .masthead__menu a:hover { color: var(--text); text-decoration: underline; }
+    .masthead__menu-item--lg { margin-right: 1.6rem; font-weight: 700; }
+    .section-links { min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+
+    #main {
+      display: grid;
+      grid-template-columns: minmax(190px, 19%) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.65rem;
+      max-width: var(--page-width);
+      margin: 2rem auto 0;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .sidebar { position: sticky; top: 5rem; }
+
+    .author__avatar img {
+      display: block;
+      width: 175px;
+      max-width: 100%;
+      aspect-ratio: 1;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #f6f7f8;
+      object-fit: cover;
+    }
+
+    .author__name {
+      margin: .6rem 0 .4rem;
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+
+    .author__bio { margin: 0 0 .95rem; }
+    .author__urls { padding: 0; margin: 0; list-style: none; }
+    .author__urls li + li { margin-top: .35rem; }
+    .author__urls a { color: inherit; text-decoration: none; }
+    .author__urls a:hover { text-decoration: underline; }
+    .author__urls [aria-hidden] { display: inline-block; width: 1.35em; }
+
+    .page__content { overflow-wrap: anywhere; }
+    .page__content section + section { margin-top: 1.65rem; }
+
+    .page__content h2 {
+      margin: 0 0 .75rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+
+    .page__content p { margin: 0 0 .85rem; }
+    .page__content ul { margin: .3rem 0 .95rem; padding-left: 1.85rem; }
+    .page__content li + li { margin-top: .45rem; }
+    .publication-list li + li { margin-top: .65rem; }
+    .note { color: var(--muted); }
+
+    .news-year { margin: .5rem 0; }
+    .news-year summary { width: fit-content; cursor: pointer; font-weight: 700; }
+    .news-year summary:hover { color: var(--link); }
+    .news-year time { font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 760px) {
+      .masthead__inner-wrap { padding: .75rem 1rem; }
+      .masthead__menu ul { gap: .85rem; }
+      .masthead__menu-item--lg { margin-right: .15rem; }
+      #main { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.25rem; padding-inline: 1rem; }
+      .sidebar { position: static; }
+      .profile_box { display: grid; grid-template-columns: 75px minmax(0, 1fr); gap: .8rem; align-items: center; }
+      .author__avatar img { width: 75px; padding: 2px; }
+      .author__name { margin-top: 0; }
+      .author__bio { margin-bottom: 0; }
+      .author__urls-wrapper { grid-column: 1 / -1; }
+      .author__urls { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+      .author__urls li + li { margin-top: 0; }
+    }
   </style>
 </head>
-<body id="top">
-  <header>
-    <nav aria-label="Main navigation">
-      <a href="#top">Haiying He</a>
-      <a href="#about">About</a>
-      <a href="#publications">Publications</a>
-      <a href="#education">Education</a>
-      <a href="#internships">Internships</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<body>
+  <header class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav class="masthead__menu section-links" aria-label="Main navigation">
+        <ul>
+          <li class="masthead__menu-item--lg"><a href="#about-me">Homepage</a></li>
+          <li><a href="#about-me">About Me</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#internships">Internships</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
-  <div class="layout">
-    <aside aria-label="Profile">
-      <!-- To use your portrait, add profile.jpg beside this file and update the image src and alt text. -->
-      <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=450" alt="Cat portrait used as a temporary profile photo" width="155" height="155">
-      <h1>Haiying He</h1>
-      <p class="muted">Ph.D. student in Artificial Intelligence<br>HKUST · IIP</p>
-      <p><a href="https://scholar.google.com/citations?user=01B1VJwAAAAJ&amp;hl=en">Google Scholar</a></p>
+
+  <div id="main">
+    <aside class="sidebar" aria-label="Profile">
+      <div class="profile_box">
+        <div class="author__avatar">
+          <!-- To use your portrait, add profile.jpg beside this file and update src and alt. -->
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=450" referrerpolicy="no-referrer" alt="Cat portrait used as a temporary profile photo" width="175" height="175">
+        </div>
+        <div class="author__content">
+          <h1 class="author__name">Haiying He</h1>
+          <p class="author__bio">Ph.D. student in Artificial Intelligence<br>HKUST · IIP</p>
+        </div>
+        <div class="author__urls-wrapper">
+          <ul class="author__urls">
+            <li><span aria-hidden="true">📍</span> Hong Kong SAR</li>
+            <li><a href="mailto:wannanfeng123@gmail.com"><span aria-hidden="true">✉</span> Email</a></li>
+            <li><a href="https://github.com/wannanfeng"><span aria-hidden="true">◈</span> GitHub</a></li>
+            <li><a href="https://scholar.google.com/citations?user=01B1VJwAAAAJ&amp;hl=en"><span aria-hidden="true">🎓</span> Google Scholar</a></li>
+          </ul>
+        </div>
+      </div>
     </aside>
-    <main>
-      <section id="about">
-        <h2>About Me</h2>
-        <p>I am a Ph.D. student in Artificial Intelligence at the Hong Kong University of Science and Technology (HKUST), affiliated with IIP and advised by Prof. Harry Yang.</p>
-        <p>My work spans language model reasoning and post-training, multimodal reasoning, and generative recommendation.</p>
-      </section>
-      <section id="publications">
-        <h2>Selected Publications</h2>
-        <p class="muted">* Equal contribution · † Corresponding author</p>
-        <ol>
-        <li><h3><a href="https://arxiv.org/abs/2609.39021">Frame Differential On-Policy Self-Distillation for Video Reasoning</a></h3>
-          <p><strong>Haiying He</strong>, Xin Zheng, Shaoli Hu, Shijun Xiao, Xuanhe Liu, Harry Yang†</p><div class="venue">Preprint</div></li>
-        <li><h3><a href="https://openreview.net/forum?id=nwk60nqtTb">Hierarchical Decoupled Quantization with Domain-Aware Consistent Structure for Generative Cross-Domain Recommendation</a></h3>
-          <p><strong>Haiying He</strong>, Xiaopeng Li, Bo Chen, Kuo Cai, Qiang Luo, Ruiming Tang, Guorui Zhou, Xiangyu Zhao†</p></li>
-        <li><h3><a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Peng_Patch_Matters_Training-free_Fine-grained_Image_Caption_Enhancement_via_Local_Perception_CVPR_2025_paper.pdf">Patch Matters: Training-free Fine-grained Image Caption Enhancement via Local Perception</a></h3>
-          <p>Ruotian Peng*, <strong>Haiying He</strong>*, Yake Wei, Yandong Wen, Di Hu†</p><div class="venue">CVPR 2025</div></li>
-        <li><h3><a href="https://arxiv.org/abs/2504.21659">Ada-R1: Hybrid CoT via Bi-Level Adaptive Reasoning Optimization</a></h3>
-          <p>Haotian Luo*, <strong>Haiying He</strong>*, Yibo Wang, Jinluan Yang, Rui Liu, Naiqiang Tan, Xiaochun Cao, Dacheng Tao, Li Shen†</p><div class="venue">NeurIPS 2025</div></li>
-        <li><h3><a href="https://arxiv.org/abs/2501.12570">O1-Pruner: Length-Harmonizing Fine-Tuning for O1-Like Reasoning Pruning</a></h3>
-          <p>Haotian Luo, <strong>Haiying He</strong>, Yibo Wang, Shiwei Liu, Wei Li, Naiqiang Tan, Xiaochun Cao, Dacheng Tao, Li Shen†</p><div class="venue">ACL 2026</div></li>
-        <li><h3><a href="https://openreview.net/forum?id=eWp6gzYL11">MTA: A Merge-then-Adapt Framework for Personalized Large Language Models</a></h3>
-          <p>Xiaopeng Li, Yuanjin Zheng, Wanyu Wang, Wenlin Zhang, Pengyue Jia, Yingyi Zhang, <strong>Haiying He</strong>, Mengyang Ma, Yiqi Wang, Maolin Wang, Xuetao Wei, Xiangyu Zhao†</p><div class="venue">ACL 2026</div></li>
-        <li><h3><a href="https://openreview.net/forum?id=H4UTzUhspV">R1-Compress: Long Chain-of-Thought Compression via Chunk Compression and Search</a></h3>
-          <p>Yibo Wang, Haotian Luo, Huanjin Yao, Tiansheng Huang, <strong>Haiying He</strong>, Rui Liu, Naiqiang Tan, Jiaxing Huang, Xiaochun Cao, Dacheng Tao, Li Shen†</p><div class="venue">FoRLM@NeurIPS25</div></li>
-        <li><h3><a href="https://arxiv.org/pdf/2509.21766">UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios</a></h3>
-          <p>Haotian Luo, Huaisong Zhang, Xuelin Zhang, Haoyu Wang, Zeyu Qin, Wenjie Lu, Guozheng Ma, <strong>Haiying He</strong>, Yingsha Xie, Qiyang Zhou, Zixuan Hu, Hongze Mi, Yibo Wang, Naiqiang Tan†, Hong Chen, Yi R. Fung, Chun Yuan, Li Shen†</p><div class="venue">ICML 2026</div></li>
-        <li><h3><a href="https://openreview.net/forum?id=gHksekBAhk">Navigating the Mixed Stream: Explicit Reasoning for Latent Intent Modeling in Generative Next-Domain Item Recommendation</a></h3>
-          <p>Xiaopeng Li, Kuo Cai, Bo Chen, <strong>Haiying He</strong>, Yejing Wang, Jingtong Gao, Qidong Liu, Qiang Luo, Ruiming Tang, Guorui Zhou, Han Li, Kun Gai, Xiangyu Zhao†</p></li>
-        <li><h3><a href="https://www.preprints.org/frontend/manuscript/9f1a828cd4f9b5f57b729f03832f1c96/download_pub">A Survey of Generative Recommendation from a Tri-Decoupled Perspective: Tokenization, Architecture, and Optimization</a></h3>
-          <p>Xiaopeng Li, Bo Chen, Junda She, Shiteng Cao, You Wang, Qinlin Jia, <strong>Haiying He</strong>, Zheli Zhou, Zhao Liu, Ji Liu, Zhiyang Zhang, Yu Zhou, Guoping Tang, Yiqing Yang, Chengcheng Guo, Si Dong, Kuo Cai, Pengyue Jia, Maolin Wang, Wanyu Wang, Shiyao Wang, Xinchen Luo, Qigen Hu, Qiang Luo, Xiao Lv, Chaoyi Ma, Ruiming Tang†, Kun Gai, Guorui Zhou†, Xiangyu Zhao† </p></li>
-        </ol>
-        <p><a href="https://scholar.google.com/citations?user=01B1VJwAAAAJ&amp;hl=en">Full publication list on Google Scholar</a></p>
-      </section>
-      <section id="education">
-        <h2>Education</h2>
-        <ul>
-          <li><strong>The Hong Kong University of Science and Technology</strong><br>Ph.D. in Artificial Intelligence · In progress</li>
-          <li><strong>China Agricultural University</strong><br>B.S. in Applied Mathematics · June 2026</li>
-        </ul>
-      </section>
-      <section id="internships">
-        <h2>Industry Internships</h2>
-        <ul>
-          <li><strong>Baidu</strong> · Research Engineer<br>ERNIE foundation model post-training · March–August 2026</li>
-          <li><strong>Kuaishou</strong> · Research Engineer<br>Large Recommendation Models Department · Generative recommendation · August 2025–March 2026</li>
-        </ul>
-      </section>
-      <section id="contact">
-        <h2>Contact</h2>
-        <p><a href="mailto:wannanfeng123@gmail.com">wannanfeng123@gmail.com</a></p>
-      </section>
+
+    <main class="page">
+      <article class="page__inner-wrap">
+        <div class="page__content">
+          <section id="about-me">
+            <h2><span aria-hidden="true">🎓</span> About Me</h2>
+            <p>I am a Ph.D. student in Artificial Intelligence at the <a href="https://hkust.edu.hk/">Hong Kong University of Science and Technology</a> (HKUST), affiliated with IIP and advised by Prof. Harry Yang.</p>
+            <p>My current research focuses on long-horizon agents, RSI, and agentic robotics.</p>
+          </section>
+
+          <section id="news">
+            <h2><span aria-hidden="true">📜</span> News</h2>
+            <!-- Add a details block for each year. Keep open on the latest year only. -->
+            <details class="news-year" open>
+              <summary>2026</summary>
+              <ul>
+                <li><strong><time datetime="2026-08">2026.08</time></strong> Completed my internship at Baidu, where I worked on ERNIE foundation model post-training.</li>
+                <li><strong><time datetime="2026-06">2026.06</time></strong> Received my B.S. in Applied Mathematics from China Agricultural University.</li>
+                <li><strong><time datetime="2026">2026</time></strong> 🎉🎉 One paper was accepted to ICML 2026, one to ACL 2026, and one to Findings of ACL 2026.</li>
+              </ul>
+            </details>
+            <details class="news-year">
+              <summary>2025</summary>
+              <ul>
+                <li><strong><time datetime="2025-08">2025.08</time></strong> Joined Kuaishou’s Large Recommendation Models Department to work on generative recommendation.</li>
+                <li><strong><time datetime="2025">2025</time></strong> 🎉🎉 One paper was accepted to NeurIPS 2025 and one to CVPR 2025.</li>
+              </ul>
+            </details>
+          </section>
+
+          <section id="publications">
+            <h2><span aria-hidden="true">📝</span> Publications</h2>
+            <p class="note">* Equal contribution · † Corresponding author</p>
+            <ul class="publication-list">
+            <li>
+              <strong>Frame Differential On-Policy Self-Distillation for Video Reasoning</strong><br>
+              <strong>Haiying He</strong>, Xin Zheng, Shaoli Hu, Shijun Xiao, Xuanhe Liu, Harry Yang†<br>
+              <em><strong>Preprint</strong></em> [<a href="https://arxiv.org/abs/2609.39021" aria-label="arXiv for Frame Differential On-Policy Self-Distillation for Video Reasoning">arXiv</a>]
+            </li>
+            <li>
+              <strong>Hierarchical Decoupled Quantization with Domain-Aware Consistent Structure for Generative Cross-Domain Recommendation</strong><br>
+              <strong>Haiying He</strong>, Xiaopeng Li, Bo Chen, Kuo Cai, Qiang Luo, Ruiming Tang, Guorui Zhou, Xiangyu Zhao†<br>
+              [<a href="https://openreview.net/forum?id=nwk60nqtTb" aria-label="OpenReview for Hierarchical Decoupled Quantization with Domain-Aware Consistent Structure for Generative Cross-Domain Recommendation">OpenReview</a>]
+            </li>
+            <li>
+              <strong>Patch Matters: Training-free Fine-grained Image Caption Enhancement via Local Perception</strong><br>
+              Ruotian Peng*, <strong>Haiying He</strong>*, Yake Wei, Yandong Wen, Di Hu†<br>
+              <em><strong>CVPR 2025</strong></em> [<a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Peng_Patch_Matters_Training-free_Fine-grained_Image_Caption_Enhancement_via_Local_Perception_CVPR_2025_paper.pdf" aria-label="Paper for Patch Matters: Training-free Fine-grained Image Caption Enhancement via Local Perception">Paper</a>]
+            </li>
+            <li>
+              <strong>Ada-R1: Hybrid CoT via Bi-Level Adaptive Reasoning Optimization</strong><br>
+              Haotian Luo*, <strong>Haiying He</strong>*, Yibo Wang, Jinluan Yang, Rui Liu, Naiqiang Tan, Xiaochun Cao, Dacheng Tao, Li Shen†<br>
+              <em><strong>NeurIPS 2025</strong></em> [<a href="https://arxiv.org/abs/2504.21659" aria-label="arXiv for Ada-R1: Hybrid CoT via Bi-Level Adaptive Reasoning Optimization">arXiv</a>]
+            </li>
+            <li>
+              <strong>O1-Pruner: Length-Harmonizing Fine-Tuning for O1-Like Reasoning Pruning</strong><br>
+              Haotian Luo, <strong>Haiying He</strong>, Yibo Wang, Shiwei Liu, Wei Li, Naiqiang Tan, Xiaochun Cao, Dacheng Tao, Li Shen†<br>
+              <em><strong>Findings of ACL 2026</strong></em> [<a href="https://aclanthology.org/2026.findings-acl.697/" aria-label="Paper for O1-Pruner: Length-Harmonizing Fine-Tuning for O1-Like Reasoning Pruning">Paper</a>]
+            </li>
+            <li>
+              <strong>MTA: A Merge-then-Adapt Framework for Personalized Large Language Models</strong><br>
+              Xiaopeng Li, Yuanjin Zheng, Wanyu Wang, Wenlin Zhang, Pengyue Jia, Yingyi Zhang, <strong>Haiying He</strong>, Mengyang Ma, Yiqi Wang, Maolin Wang, Xuetao Wei, Xiangyu Zhao†<br>
+              <em><strong>ACL 2026</strong></em> [<a href="https://aclanthology.org/2026.acl-long.2040.pdf" aria-label="Paper for MTA: A Merge-then-Adapt Framework for Personalized Large Language Models">Paper</a>]
+            </li>
+            <li>
+              <strong>R1-Compress: Long Chain-of-Thought Compression via Chunk Compression and Search</strong><br>
+              Yibo Wang, Haotian Luo, Huanjin Yao, Tiansheng Huang, <strong>Haiying He</strong>, Rui Liu, Naiqiang Tan, Jiaxing Huang, Xiaochun Cao, Dacheng Tao, Li Shen†<br>
+              <em><strong>FoRLM@NeurIPS25</strong></em> [<a href="https://openreview.net/forum?id=H4UTzUhspV" aria-label="OpenReview for R1-Compress: Long Chain-of-Thought Compression via Chunk Compression and Search">OpenReview</a>]
+            </li>
+            <li>
+              <strong>UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios</strong><br>
+              Haotian Luo, Huaisong Zhang, Xuelin Zhang, Haoyu Wang, Zeyu Qin, Wenjie Lu, Guozheng Ma, <strong>Haiying He</strong>, Yingsha Xie, Qiyang Zhou, Zixuan Hu, Hongze Mi, Yibo Wang, Naiqiang Tan†, Hong Chen, Yi R. Fung, Chun Yuan, Li Shen†<br>
+              <em><strong>ICML 2026</strong></em> [<a href="https://arxiv.org/pdf/2509.21766" aria-label="arXiv for UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios">arXiv</a>]
+            </li>
+            <li>
+              <strong>Navigating the Mixed Stream: Explicit Reasoning for Latent Intent Modeling in Generative Next-Domain Item Recommendation</strong><br>
+              Xiaopeng Li, Kuo Cai, Bo Chen, <strong>Haiying He</strong>, Yejing Wang, Jingtong Gao, Qidong Liu, Qiang Luo, Ruiming Tang, Guorui Zhou, Han Li, Kun Gai, Xiangyu Zhao†<br>
+              [<a href="https://openreview.net/forum?id=gHksekBAhk" aria-label="OpenReview for Navigating the Mixed Stream: Explicit Reasoning for Latent Intent Modeling in Generative Next-Domain Item Recommendation">OpenReview</a>]
+            </li>
+            <li>
+              <strong>A Survey of Generative Recommendation from a Tri-Decoupled Perspective: Tokenization, Architecture, and Optimization</strong><br>
+              Xiaopeng Li, Bo Chen, Junda She, Shiteng Cao, You Wang, Qinlin Jia, <strong>Haiying He</strong>, Zheli Zhou, Zhao Liu, Ji Liu, Zhiyang Zhang, Yu Zhou, Guoping Tang, Yiqing Yang, Chengcheng Guo, Si Dong, Kuo Cai, Pengyue Jia, Maolin Wang, Wanyu Wang, Shiyao Wang, Xinchen Luo, Qigen Hu, Qiang Luo, Xiao Lv, Chaoyi Ma, Ruiming Tang†, Kun Gai, Guorui Zhou†, Xiangyu Zhao†<br>
+              [<a href="https://www.preprints.org/frontend/manuscript/9f1a828cd4f9b5f57b729f03832f1c96/download_pub" aria-label="Paper for A Survey of Generative Recommendation from a Tri-Decoupled Perspective: Tokenization, Architecture, and Optimization">Paper</a>]
+            </li>
+            </ul>
+            <p><a href="https://scholar.google.com/citations?user=01B1VJwAAAAJ&amp;hl=en">Full publication list on Google Scholar</a></p>
+          </section>
+
+          <section id="education">
+            <h2><span aria-hidden="true">📚</span> Education</h2>
+            <ul>
+              <li><strong>The Hong Kong University of Science and Technology</strong><br>Ph.D. in Artificial Intelligence · In progress</li>
+              <li><strong>China Agricultural University</strong><br>B.S. in Applied Mathematics · <time datetime="2026-06">2026.06</time></li>
+            </ul>
+          </section>
+
+          <section id="internships">
+            <h2><span aria-hidden="true">💻</span> Industry Internships</h2>
+            <ul>
+              <li><strong>Baidu</strong> · Research Engineer<br>ERNIE foundation model post-training · <time datetime="2026-03">2026.03</time>–<time datetime="2026-08">2026.08</time></li>
+              <li><strong>Kuaishou</strong> · Research Engineer<br>Large Recommendation Models Department · Generative recommendation · <time datetime="2025-08">2025.08</time>–<time datetime="2026-03">2026.03</time></li>
+            </ul>
+          </section>
+
+          <section id="contact">
+            <h2><span aria-hidden="true">📧</span> Contact</h2>
+            <p><a href="mailto:wannanfeng123@gmail.com">wannanfeng123@gmail.com</a></p>
+          </section>
+        </div>
+      </article>
     </main>
   </div>
 </body>
